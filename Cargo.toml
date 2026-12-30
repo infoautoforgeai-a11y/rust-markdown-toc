@@ -1,0 +1,6 @@
+[package]
+name = "rust-markdown-toc"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Generate stable tables of contents for Markdown files."

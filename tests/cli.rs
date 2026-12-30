@@ -1,0 +1,2 @@
+use std::{fs,process::Command};
+#[test]fn emits_nested_and_duplicate_headings(){let p=std::env::temp_dir().join(format!("toc-{}.md",std::process::id()));fs::write(&p,"# Intro\n## Setup\n# Intro\n").unwrap();let o=Command::new(env!("CARGO_BIN_EXE_rust-markdown-toc")).arg(&p).output().unwrap();let _=fs::remove_file(p);assert!(o.status.success());let s=String::from_utf8_lossy(&o.stdout);assert!(s.contains("[Intro](#intro)"));assert!(s.contains("[Intro](#intro-1)"));assert!(s.contains("  - [Setup](#setup)"));}
